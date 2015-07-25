@@ -9,10 +9,13 @@ Preferences files are usually named after the scenario they apply to (e.g. Marat
 ### All-In-One Apps ###
 #### Marathon ####
 > ~/Library/Preferences/Marathon
+
 #### Marathon 2 ####
 > ~/Library/Preferences/Marathon 2
+
 #### Marathon Infinity ####
 > ~/Library/Preferences/Marathon Infinity
+
 ### Standalone Aleph One / Third Party Scenarios ###
 > ~/Library/Preferences/org.bungie.source.AlephOne
 
@@ -20,6 +23,7 @@ Preferences files are usually named after the scenario they apply to (e.g. Marat
 ## Windows ##
 ### XP ###
 > C:\Documents and Settings\username\Local Settings\Application Data\AlephOne
+
 ### Vista / 7 ###
 > C:\Users\username\AppData\Local\AlephOne
 
@@ -36,10 +40,13 @@ Saved Games, Films, and Screenshots are stored in the Saved Games, Recordings, a
 ### All-In-One Apps ###
 #### Marathon ####
 > ~/Library/Application Support/Marathon
+
 #### Marathon 2 ####
 > ~/Library/Application Support/Marathon 2
+
 #### Marathon Infinity ####
 > ~/Library/Application Support/Marathon Infinity
+
 ### Standalone Aleph One / Third Party Scenarios ###
 > ~/Library/Application Support/AlephOne
 
@@ -47,6 +54,7 @@ Saved Games, Films, and Screenshots are stored in the Saved Games, Recordings, a
 ## Windows ##
 ### XP ###
 > C:\Documents and Settings\username\My Documents\AlephOne
+
 ### Vista / 7 ###
 > C:\Users\username\Documents\AlephOne
 
@@ -66,6 +74,7 @@ Log files are named *Aleph One Log.txt* in an Aleph One standalone build, or nam
 ## Windows ##
 ### XP ###
 > C:\Documents and Settings\username\My Documents\Aleph One Log.txt
+
 ### Vista / 7 ###
 > C:\Users\username\Documents\Aleph One Log.txt
 
