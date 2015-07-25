@@ -1,8 +1,8 @@
 
 Most of Aleph One's key bindings can be customized; see Preferences > Controls > Configure Keys / Buttons. Other key bindings exist for lesser-used functions, or navigating the dialogs and menus; see the charts below. In the charts, **Modifier** means hold down one of the following:
 
-**Windows:** Alt key, Windows logo key
-**Mac:** Command key
+**Windows:** Alt key, Windows logo key  
+**Mac:** Command key  
 **Linux:** Alt key, Meta key
 
 Global key shortcuts
