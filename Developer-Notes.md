@@ -2,7 +2,7 @@
 
 See the [Linux Install Instructions](Linux Install Instructions) page for information on dependencies. Autoconf and automake are the only developer-specific dependencies.
 
-To build from an SVN snapshot, run `./autogen.sh` instead of `./configure`. You can then run the usual `make` and `make install` steps. To create archives for distribution, run `make dist` (for the source tarball) and `make datadist` (for the scenario downloads).
+To build from a Git checkout or snapshot, run `./autogen.sh` instead of `./configure`. You can then run the usual `make` and `make install` steps. To create archives for distribution, run `make dist` (for the source tarball) and `make datadist` (for the scenario downloads).
 
 ## Compiling on OS X
 
@@ -15,7 +15,7 @@ You need all dependency frameworks installed in `/Library/Frameworks` before you
 1. copy frameworks from a current Aleph One application bundle, or
 2. build them using instructions and scripts in the `frameworks` section of the SVN repository.
 
-If you choose the first option, you'll have everything required except `boost.framework`, which is not distributed with Aleph One. You can [download a  copy](http://marathon.sourceforge.net/dev/boost-framework-20150619.zip) from the Aleph One web site.
+If you choose the first option, you'll have everything required except `boost.framework`, which is not distributed with Aleph One. You can [download a copy](https://github.com/Aleph-One-Marathon/mac-frameworks/releases/latest) from GitHub.
 
 ### Applications
 
@@ -31,7 +31,7 @@ For daily development in trunk, I use `PBProjects/AlephOne-Xcode4.xcodeproj` wit
 
 Windows binaries are built from Linux or OS X, using the [MXE](http://mxe.cc/) cross-compilation toolchain. Native Windows compilation is not tested or supported currently.
 
-The list of required MXE packages is similar to the Linux build. The configure process will alert you to missing dependencies. A custom makefile is used for ffmpeg, to limit the number of codecs included. In addition, a few patches were applied on top of the stable MXE release. You can [download detailed instructions](http://marathon.sourceforge.net/dev/mxe-info-20150619.zip) for replicating the MXE environment used to build version 1.2.
+The list of required MXE packages is similar to the Linux build. The configure process will alert you to missing dependencies. A custom makefile is used for ffmpeg, to limit the number of codecs included. In addition, a few patches were applied on top of the stable MXE release. You can [download detailed instructions](https://github.com/Aleph-One-Marathon/mac-frameworks/releases/latest) for replicating the MXE environment used to build the latest Aleph One.
 
 I use MacPorts under OS X to install the necessary MXE dependencies, and then use the following script to set up the environment and build:
 
