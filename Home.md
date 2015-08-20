@@ -1,17 +1,15 @@
 Aleph One is the open source continuation of Bungie's Marathon 2 FPS game engine. Aleph One plays Marathon, Marathon 2, Marathon Infinity, and 3rd-party content on a wide array of platforms, with (optional) OpenGL rendering, Internet play, Lua scripting, and more.
 
-[[download_button]]
-
-<div style="clear: left"></div>
+**[Download Aleph One](https://alephone.lhowon.org/)**
 
 ---
 
 Using Aleph One
 --
 
-* **[Source.Bungie.Org](http://source.bungie.org)** is the place to download the Marathon trilogy and Aleph One.
+* **[AlephOne.Lhowon.Org](https://alephone.lhowon.org/)** is the place to download the Marathon trilogy and Aleph One.
 * **[The Pfhorums](http://www.pfhorums.com/)** are the best place to go to ask for help, or to keep up with the latest Aleph One news.
-* **[SourceForge's Bug Tracker](https://sourceforge.net/p/marathon/bugs/)** is the place to report Aleph One bugs. Please read the [guide to reporting bugs](Reporting Bugs) before you report.
+* **[GitHub Issues](https://github.com/Aleph-One-Marathon/alephone/issues)** is the place to report Aleph One bugs. Please read the [guide to reporting bugs](Reporting Bugs) before you report.
 * [Keyboard Shortcuts](Keyboard Shortcuts) document the key commands that aren't listed in the "Customize Keys" preferences.
 * [File Locations](File Locations) where Aleph One stores saved games, screenshots, and preferences.
 * [Linux Install Instructions](Linux Install Instructions) explain the required dependencies and compilation.
@@ -23,7 +21,7 @@ About Marathon
 * **[Trilogy Release](http://trilogyrelease.bungie.org/)** has more info about Bungie's original Marathon trilogy, including the game manuals.
 * **[Traxus](http://traxus.bungie.org/)** is a wiki about the Marathon universe.
 * **[Marathon's Story](http://marathon.bungie.org/story/)** details the plot and background of Marathon, including every terminal message.
-* **[Marathon Spoiler Guide](http://marathon.bungie.org/spoiler/)** has maps and hints if you're stuck.
+* **[Lhowon.Org Levels](https://www.lhowon.org/level/)** has maps and links to more information about each level.
 
 Beyond Marathon
 --
