@@ -68,26 +68,23 @@ The `make windist` command will create the archives used for distribution. For n
 ## Release checklist
 
 1. Update `Source_Files/Misc/alephversion.h`
-1. Fill out "SVN" placeholders in Lua documentation
+1. Fill out version placeholders in Lua documentation
     * `cd docs`
     * `sed -e 's/version="SVN"/version="20150619"/g' -i '' Lua.xml Lua_HUD.xml`
     * `xsltproc Lua.xsl Lua.xml > Lua.html`
     * `xsltproc Lua.xsl Lua_HUD.xml > Lua_HUD.html`
 1. Make final builds and archives for distribution, as documented above
 1. Test and commit version changes above
-    * `svn commit -m "release 1.2"`
-1. Tag release in SVN
-    * `export SVNROOT=svn+ssh://jeremiahmorris@svn.code.sf.net/p/marathon/code`
-    * `svn copy -m "release 1.2" $SVNROOT/trunk $SVNROOT/tags/release-20150619`
-1. Upload files to SourceForge
+1. Tag release in Git
+1. Upload files to GitHub release page
     * 4 Mac disk images (1 standalone Aleph One, 3 bundled app + data)
     * 7 Windows zip files (1 standalone Aleph One, 3 bundled exe + data, 3 exe only)
     * 3 data-only zip files
     * 1 source tarball
     * 1 release notes document (README.md)
-1. Set files as default downloads in SourceForge
-1. Update `includes/versions.php` on web site with release info
-1. Announce on [Pfhorums](http://www.pfhorums.com/), [Story forum](http://forums.bungie.org/story/), [marathon-devel](https://lists.sourceforge.net/lists/listinfo/marathon-devel)
+1. Update `_data/version.yaml` in aleph-one-marathon.github.io repository
+1. Sync and rebuild alephone.lhowon.org from updated site repository
+1. Announce on [Pfhorums](http://www.pfhorums.com/), [Story forum](http://forums.bungie.org/story/)
 
 ## Compatibility notes
 
@@ -97,6 +94,6 @@ Multiplayer compatibility is handled in `Source_Files/Network/network_capabiliti
 
 Scenario compatibility is handled in MML, in the `<scenario id="...">` attribute. The ID should be changed whenever MML or data updates affect gameplay.
 
-Version checks are made directly to marathon.sourceforge.net. When updating the web site, be sure to keep the current version-check URLs functional.
+Version checks are made to updates.lhowon.org, which is a mirror of alephone.lhowon.org. When updating the web site, be sure to keep the current version-check URLs functional.
 
-Metaserver and other online functions communicate with lhowon.org, which is hosted separately and run by active Aleph One developers. Coordinate any new online features with the lhowon.org admins.
+Metaserver and other online functions communicate with metaserver.lhowon.org and stats.lhowon.org. Coordinate any new online features with the admins of these sites.
