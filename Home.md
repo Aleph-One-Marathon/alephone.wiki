@@ -29,3 +29,4 @@ Beyond Marathon
 * **[Simplici7y](http://www.simplici7y.com/)** hosts new maps and other goodies.
 * **[Ryoko's mapmaking guide](http://www.pfhorums.com/index.php?showtopic=5650)** and **[$lave's Recommended Editors](http://www.pfhorums.com/index.php?showtopic=5574)** cover the tools to make your own Aleph One content.
 * [Plugins](Plugins) explains how to package your custom Lua, MML, or themes for easy installation.
+* Latest reference documentation: **[Lua scripting](https://htmlpreview.github.io/?https://github.com/Aleph-One-Marathon/alephone/blob/master/docs/Lua.html)**, **[MML](https://htmlpreview.github.io/?https://github.com/Aleph-One-Marathon/alephone/blob/master/docs/MML.html)**, **[HUD scripting](https://htmlpreview.github.io/?https://github.com/Aleph-One-Marathon/alephone/blob/master/docs/Lua_HUD.html)** 
