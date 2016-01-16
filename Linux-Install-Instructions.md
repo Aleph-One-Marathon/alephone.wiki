@@ -1,4 +1,13 @@
-[TOC]
+* [Overview](#overview)
+* [Prerequisites](#prerequisites)
+    * [Fedora](#fedora)
+    * [Ubuntu](#ubuntu)
+* [Download](#download)
+* [Configure](#configure)
+* [Compile and Install](#compile-and-install)
+* [Data Files](#data-files)
+* [Running Aleph One](#running-aleph-one)
+
 # Overview #
 
 To run Aleph One on Linux, you'll need to compile the engine on your computer. This guide will walk you through the prerequisites, downloading and compiling the Aleph One source code, and installing the data files needed for scenarios.
