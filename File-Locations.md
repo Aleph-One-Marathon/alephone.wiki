@@ -1,4 +1,7 @@
-[TOC]
+* __[Preferences](#preferences):__ [Mac OS X](#mac-os-x), [Windows](#windows), [Linux/*BSD](#linuxbsd)
+* __[Saved Games / Films / Screenshots / Saved Levels](#saved-games--films--screenshots--saved-levels):__ [Mac OS X](#mac-os-x-1), [Windows](#windows-1), [Linux/*BSD](#linuxbsd-1)
+* __[Log Files](#log-files):__ [Mac OS X](#mac-os-x-2), [Windows](#windows-2), [Linux/*BSD](#linuxbsd-2)
+
 
 * * *
 # Preferences #
