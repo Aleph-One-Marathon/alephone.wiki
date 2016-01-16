@@ -46,3 +46,7 @@ Plugin.xml recognizes the <plugin> tag and its children, the <mml> and <shapes_p
     * **&lt;shapes_patch&gt;** - include as many as needed
         * `file="..."` - shapes patch to load
         * `requires_opengl="true"` - shapes patches that require OpenGL will not be loaded when the software renderer is active
+    * **&lt;scenario&gt;** - include as many as needed; if given, the plugin will only be loaded for listed scenarios. All fields must exactly match scenario MML.
+        * `name="..."`
+        * `id="..."`
+        * `version="..."`
