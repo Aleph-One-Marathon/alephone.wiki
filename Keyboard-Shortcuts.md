@@ -20,6 +20,7 @@ Menu screen keys
 Key  | Action
 -----|-------
 **N** | begin new game
+**Ctrl+Shift+N** (Windows, Linux)<br>**Cmd-Option-N** (Mac) | level select
 **O** | continue saved game
 **G** | gather network game
 **J** | join network game
