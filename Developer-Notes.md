@@ -1,6 +1,6 @@
 ## Compiling on Linux
 
-See the [Linux Install Instructions](Linux Install Instructions) page for information on dependencies. Autoconf and automake are the only developer-specific dependencies.
+See the [[Linux Install Instructions]] page for information on dependencies. Autoconf and automake are the only developer-specific dependencies.
 
 To build from a Git checkout or snapshot, run `./autogen.sh` instead of `./configure`. You can then run the usual `make` and `make install` steps. To create archives for distribution, run `make dist` (for the source tarball) and `make datadist` (for the scenario downloads).
 
