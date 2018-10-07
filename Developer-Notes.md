@@ -6,34 +6,30 @@ To build from a Git checkout or snapshot, run `./autogen.sh` instead of `./confi
 
 ## Compiling on OS X
 
-Release binaries were built using Xcode 3.2.6. Xcode 3 no longer runs on current OS X releases, but the command line tools still work fine. To build signed releases compatible with Gatekeeper, you should use the command line option under 10.10 (Yosemite). To update the project, use a Mac running 10.9 or earlier.
+Release binaries are built using the latest Xcode (at this writing, the 1.3b2 release was built with Xcode 10). The Xcode project, located at `PBProjects/AlephOne.xcodeproj`, has code signing steps included in both the General build settings and in Run Script build phases. You will need to remove these or point them to your own developer certification to build. Disk images are built outside of Xcode, using the script `tools/build_dmg.sh`.
 
 ### Frameworks
 
 You need all dependency frameworks installed in `/Library/Frameworks` before you can build. You can:
 
 1. copy frameworks from a current Aleph One application bundle, or
-2. build them using instructions and scripts in the `frameworks` section of the SVN repository.
+2. build them using instructions and scripts in the `frameworks` section of the Git repository.
 
 If you choose the first option, you'll have everything required except `boost.framework`, which is not distributed with Aleph One. You can [download a copy](https://github.com/Aleph-One-Marathon/mac-frameworks/releases/latest) from GitHub.
-
-### Applications
-
-The Xcode project for the release applications is `PBProjects/AlephOne.xcodeproj`. From the command line, switch to the PBProjects directory and, assuming Xcode 3 is installed in /Developer, run:
-
-    /Developer/usr/bin/xcodebuild -project AlephOne.xcodeproj -configuration "Deployment (Universal)" -alltargets
-
-Products will be located in `PBProjects/build`, including the disk images used for distribution. You need to be a registered Mac developer and have created a "Developer ID Distribution" certificate. Otherwise, the process will fail at the signing step. If you wish to build unsigned apps, remove all `codesign` lines in the project's Run Script build phases.
-
-For daily development in trunk, I use `PBProjects/AlephOne-Xcode4.xcodeproj` with the latest Xcode. Run the "Aleph One" target, "Development" configuration. Other configurations and targets may not be kept up to date.
 
 ## Compiling on Windows
 
 Windows binaries are built from Linux or OS X, using the [MXE](http://mxe.cc/) cross-compilation toolchain. Native Windows compilation is not tested or supported currently.
 
-The list of required MXE packages is similar to the Linux build. The configure process will alert you to missing dependencies. A custom makefile is used for ffmpeg, to limit the number of codecs included. In addition, a few patches were applied on top of the stable MXE release. You can [download detailed instructions](https://github.com/Aleph-One-Marathon/mac-frameworks/releases/latest) for replicating the MXE environment used to build the latest Aleph One.
+To build the required MXE packages, in your MXE directory run:
 
-I use MacPorts under OS X to install the necessary MXE dependencies, and then use the following script to set up the environment and build:
+    make boost curl expat ffmpeg freetype glew jpeg libpng \
+    sdl2 sdl2_image sdl2_mixer sdl2_net sdl2_ttf \
+    speex speexdsp zziplib
+
+Release binaries use patched makefile for ffmpeg and zziplib. You can download these patches from the [frameworks release page](https://github.com/Aleph-One-Marathon/mac-frameworks/releases/latest).
+
+I use Homebrew under OS X to install the necessary MXE dependencies, and then use the following script to set up the environment and build:
 
     #!/bin/sh
 
@@ -51,7 +47,8 @@ If your MXE setup is correct, you'll see the following summary from `configure`:
 
     .    Enabled: OpenGL rendering
     .    Enabled: built-in Lua scripting
-    .    Enabled: SDL_image support
+    .    Enabled: system libexpat
+    .    Enabled: SDL2_image support
     .    Enabled: FFmpeg playback and film export
     .  Not found: libmad MP3 playback
     .  Not found: libsndfile audio decoding
