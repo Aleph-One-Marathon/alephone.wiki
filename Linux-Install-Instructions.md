@@ -22,9 +22,9 @@ First, enable the [RPM Fusion Repository](http://rpmfusion.org/Configuration).
 
 Then, install the following packages.
 
-    sudo dnf install boost-devel curl-devel ffmpeg-devel gcc-c++ libpng-devel \
-      SDL-devel SDL_ttf-devel SDL_image-devel SDL_net-devel speexdsp-devel \
-      zziplib-devel
+    sudo dnf install boost-devel curl-devel expat-devel ffmpeg-devel gcc-c++ \
+      libpng-devel SDL2-devel SDL2_ttf-devel SDL2_image-devel SDL2_net-devel \
+      SDL2_mixer-devel speexdsp-devel zziplib-devel
 
 As an alternative to using FFmpeg (which requires the RPM Fusion Repository), you can install alternative libraries:
 
@@ -36,25 +36,26 @@ If you don't compile with FFmpeg support, you won't be able to use WebM export i
 
 Run this command to install the necessary prerequisites for building Aleph One:
 
-    sudo apt-get install libboost-all-dev libsdl1.2-dev libsdl-image1.2-dev \
-      libsdl-net1.2-dev libsdl-ttf2.0-dev libspeexdsp-dev libzzip-dev \
-      libavcodec-dev libavformat-dev libavutil-dev libswscale-dev
+    sudo apt-get install libboost-all-dev libexpat-dev libsdl2-dev \
+      libsdl2-image-dev libsdl2-net-dev libsdl2-ttf-dev libsdl2-mixer-dev \
+      libspeexdsp-dev libzzip-dev libavcodec-dev libavformat-dev \
+      libavutil-dev libswscale-dev
 
 # Download #
 
-Download the latest [Aleph One source package](http://source.bungie.org/download/source.php) using your web browser or from the command-line:
+Download the latest [Aleph One source package](https://alephone.lhowon.org/download/source.php) using your web browser or from the command-line:
 
-    curl -o AlephOne-20150619.tar.bz2 -L http://source.bungie.org/download/source.php
+    curl -o AlephOne-latest.tar.bz2 -L https://alephone.lhowon.org/download/source.php
 
 Unpack the source archive.
 
-    tar xjvf AlephOne-20150619.tar.bz2
+    tar xjvf AlephOne-latest.tar.bz2
 
 # Configure #
 
 First, run the configure script. This will detect the various libraries installed on your computer.
 
-    cd AlephOne-20150619
+    cd AlephOne-20181006
     ./configure
 
 Once the script finishes, you should see a summary of the options found:
@@ -63,7 +64,8 @@ Once the script finishes, you should see a summary of the options found:
 
         Enabled: OpenGL rendering
         Enabled: built-in Lua scripting
-        Enabled: SDL_image support
+        Enabled: system libexpat
+        Enabled: SDL2_image support
         Enabled: FFmpeg playback and film export
       Not found: libmad MP3 playback
       Not found: libsndfile audio decoding
@@ -91,9 +93,9 @@ By default, the Aleph One executable is installed into `/usr/local/bin/alephone`
 
 # Data Files #
 
-You will need to download the data files for each scenario you want to play from the [Aleph One Scenarios](http://source.bungie.org/scenarios.php) page. After downloading a scenario archive, unzip it:
+You will need to download the data files for each scenario you want to play from the [Aleph One Scenarios](https://alephone.lhowon.org/scenarios.html) page. After downloading a scenario archive, unzip it:
 
-    unzip Marathon-20150619-Data.zip
+    unzip Marathon-20181006-Data.zip
 
 You may want to organize your scenario data. In this example, we put the scenarios into a home folder called AlephOneData:
 
