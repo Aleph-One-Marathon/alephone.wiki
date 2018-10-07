@@ -43,13 +43,10 @@ Run this command to install the necessary prerequisites for building Aleph One:
 
 # Download #
 
-Download the latest [Aleph One source package](https://alephone.lhowon.org/download/source.php) using your web browser or from the command-line:
+Download the latest Aleph One source package from the [GitHub release page](https://github.com/Aleph-One-Marathon/alephone/releases), or use this link: [latest stable source](https://alephone.lhowon.org/download/source.php). You can also get the latest stable release at the command line:
 
-    curl -o AlephOne-latest.tar.bz2 -L https://alephone.lhowon.org/download/source.php
-
-Unpack the source archive.
-
-    tar xjvf AlephOne-latest.tar.bz2
+    curl -o AlephOne-stable.tar.bz2 -L https://alephone.lhowon.org/download/source.php
+    tar xjvf AlephOne-stable.tar.bz2
 
 # Configure #
 
@@ -57,6 +54,8 @@ First, run the configure script. This will detect the various libraries installe
 
     cd AlephOne-20181006
     ./configure
+
+(If you are using a GitHub checkout or snapshot instead of a packaged release, you will need to run `./autogen.sh` instead.)
 
 Once the script finishes, you should see a summary of the options found:
 
