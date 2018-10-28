@@ -78,6 +78,8 @@ Once the script finishes, you should see a summary of the options found:
 
     Configuration done. Now type "make".
 
+If FFmpeg support is enabled, it will be used instead of libmad, libsndfile, libvorbis, and SMPEG. Any errors with those libraries can be ignored. If FFmpeg is disabled or unavailable, those other libraries will be used to support various media types and features. Aleph One 1.3 and later require smpeg2.
+
 # Compile and Install #
 
 After running the configure script, start the compile process by running make:
