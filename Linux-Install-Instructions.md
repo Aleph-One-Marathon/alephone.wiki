@@ -39,7 +39,7 @@ Run this command to install the necessary prerequisites for building Aleph One:
     sudo apt-get install libboost-all-dev libexpat-dev libsdl2-dev \
       libsdl2-image-dev libsdl2-net-dev libsdl2-ttf-dev libsdl2-mixer-dev \
       libspeexdsp-dev libzzip-dev libavcodec-dev libavformat-dev \
-      libavutil-dev libswscale-dev
+      libavutil-dev libswscale-dev libpng-dev libcurl4-gnutls-dev
 
 # Download #
 
