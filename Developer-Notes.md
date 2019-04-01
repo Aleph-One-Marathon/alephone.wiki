@@ -6,59 +6,57 @@ To build from a Git checkout or snapshot, run `./autogen.sh` instead of `./confi
 
 ## Compiling on OS X
 
-Release binaries are built using the latest Xcode (at this writing, the 1.3b2 release was built with Xcode 10). The Xcode project, located at `PBProjects/AlephOne.xcodeproj`, has code signing steps included in both the General build settings and in Run Script build phases. You will need to remove these or point them to your own developer certification to build. Disk images are built outside of Xcode, using the script `tools/build_dmg.sh`.
+Release binaries are built using the latest Xcode (at this writing, the 1.3b2 release was built with Xcode 10). The Xcode project is located at `PBProjects/AlephOne.xcodeproj`. Disk images are built outside of Xcode, using the script `tools/build_dmg.sh`. Note that you will need a valid Mac developer certification to run that script without modification.
 
-### Frameworks
-
-You need all dependency frameworks installed in `/Library/Frameworks` before you can build. You can:
-
-1. copy frameworks from a current Aleph One application bundle, or
-2. build them using instructions and scripts in the `frameworks` section of the Git repository.
-
-If you choose the first option, you'll have everything required except `boost.framework`, which is not distributed with Aleph One. You can [download a copy](https://github.com/Aleph-One-Marathon/mac-frameworks/releases/latest) from GitHub.
+You need all dependency frameworks installed in `/Library/Frameworks` before you can build. You can [download a copy](https://github.com/Aleph-One-Marathon/mac-frameworks/releases/latest) of the binary frameworks from GitHub.
 
 ## Compiling on Windows
 
 Windows binaries are built from Linux or OS X, using the [MXE](http://mxe.cc/) cross-compilation toolchain. Native Windows compilation is not tested or supported currently.
 
-To build the required MXE packages, in your MXE directory run:
+To build the required MXE packages, use Aleph One's fork of MXE:
 
-    make boost curl expat ffmpeg freetype glew jpeg libpng \
-    sdl2 sdl2_image sdl2_mixer sdl2_net sdl2_ttf \
-    speex speexdsp zziplib
-
-Release binaries use patched makefile for ffmpeg and zziplib. You can download these patches from the [frameworks release page](https://github.com/Aleph-One-Marathon/mac-frameworks/releases/latest).
+    git clone https://github.com/Aleph-One-Marathon/mxe.git
+    cd mxe
+    make
 
 I use Homebrew under OS X to install the necessary MXE dependencies, and then use the following script to set up the environment and build:
 
     #!/bin/sh
 
-    MINGW_ROOT=/Users/$USER/Source/mxe-git
+    MINGW_ROOT=/Users/$USER/Source/mxe
     MINGW_PREFIX=$MINGW_ROOT/usr
     MINGW_TARGET=i686-pc-mingw32
     MINGW_PATH="$MINGW_PREFIX/$MINGW_TARGET/bin:$MINGW_PREFIX/bin"
-    STD_PATH="/opt/local/bin:/opt/local/sbin:/usr/local/bin:/usr/bin:/bin:/usr/X11/bin"
+    STD_PATH="/usr/local/bin:/usr/bin:/bin:/usr/X11/bin"
 
-    PATH="$MINGW_PATH:$STD_PATH" SDL_CONFIG="$MINGW_PREFIX/$MINGW_TARGET/bin/sdl-config" ACLOCAL_FLAGS="-I$MINGW_PREFIX/$MINGW_TARGET/share/aclocal" LDFLAGS=-Wl,-S LIBS="-lfreetype -ltiff -ljpeg -lpng -lz -lstdc++ -lws2_32 -lbz2 -liphlpapi" ./autogen.sh --prefix=$MINGW_PREFIX --target=$MINGW_TARGET --host=$MINGW_TARGET
+    PATH="$MINGW_PATH:$STD_PATH" \
+      SDL_CONFIG="$MINGW_PREFIX/$MINGW_TARGET/bin/sdl-config" \
+      ACLOCAL_FLAGS="-I$MINGW_PREFIX/$MINGW_TARGET/share/aclocal" \
+      LDFLAGS=-Wl,-S LIBS="-lfreetype -ltiff -ljpeg -lpng -lz -lstdc++ -lws2_32 -lbz2 -liphlpapi" \
+      ./autogen.sh \
+      --prefix=$MINGW_PREFIX --target=$MINGW_TARGET --host=$MINGW_TARGET \
+      --without-mad --without-sndfile --without-vorbis --without-smpeg --without-alsa
     PATH="$MINGW_PATH:$STD_PATH" make
     PATH="$MINGW_PATH:$STD_PATH" make dist windist datadist
 
-If your MXE setup is correct, you'll see the following summary from `configure`:
+You should see the following summary from `configure`:
 
     .    Enabled: OpenGL rendering
     .    Enabled: built-in Lua scripting
     .    Enabled: system libexpat
     .    Enabled: SDL2_image support
     .    Enabled: FFmpeg playback and film export
-    .  Not found: libmad MP3 playback
-    .  Not found: libsndfile audio decoding
-    .    Enabled: libvorbis Ogg/Vorbis music playback
-    .  Not found: SMPEG movie playback
+    .   Disabled: libmad MP3 playback
+    .   Disabled: libsndfile audio decoding
+    .   Disabled: libvorbis Ogg/Vorbis music playback
+    .   Disabled: SMPEG movie playback
     .    Enabled: Speex net mic playback
-    .  Not found: ALSA net mic transmission
+    .   Disabled: ALSA net mic transmission
     .    Enabled: cURL for HTTP communication
     .    Enabled: zziplib support
     .    Enabled: libpng PNG screenshot support
+
 
 The `make windist` command will create the archives used for distribution. For normal testing of new features, `make clean` and `make` are sufficient to rebuild the executables.
 
