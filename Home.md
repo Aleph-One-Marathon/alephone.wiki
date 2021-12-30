@@ -20,7 +20,6 @@ About Marathon
 --
 
 * **[Trilogy Release](http://trilogyrelease.bungie.org/)** has more info about Bungie's original Marathon trilogy, including the game manuals.
-* **[Traxus](http://traxus.bungie.org/)** is a wiki about the Marathon universe.
 * **[Marathon's Story](http://marathon.bungie.org/story/)** details the plot and background of Marathon, including every terminal message.
 * **[Lhowon.Org Levels](https://www.lhowon.org/level/)** has maps and links to more information about each level.
 
