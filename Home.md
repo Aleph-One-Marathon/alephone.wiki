@@ -8,9 +8,10 @@ Using Aleph One
 --
 
 * **[AlephOne.Lhowon.Org](https://alephone.lhowon.org/)** is the place to download the Marathon trilogy and Aleph One.
-* **[The Pfhorums](http://www.pfhorums.com/)** are the best place to go to ask for help, or to keep up with the latest Aleph One news.
+* **[Discord](https://discordapp.com/invite/NvF3pdV)** is the best place to go to ask for help, or to keep up with the latest Aleph One news.
 * **[GitHub Issues](https://github.com/Aleph-One-Marathon/alephone/issues)** is the place to report Aleph One bugs. Please read the [[guide to reporting bugs|Reporting Bugs]] before you report.
 * [[Keyboard Shortcuts]] document the key commands that aren't listed in the "Customize Keys" preferences.
+* [[Plugin Guide]] is a guide to installing plugins.
 * [[File Locations]] where Aleph One stores saved games, screenshots, and preferences.
 * [[Linux Install Instructions]] explain the required dependencies and compilation.
 * [[Developer Notes]] provide information for Aleph One developers or maintainers.
