@@ -12,6 +12,7 @@ Using Aleph One
 * **[GitHub Issues](https://github.com/Aleph-One-Marathon/alephone/issues)** is the place to report Aleph One bugs. Please read the [[guide to reporting bugs|Reporting Bugs]] before you report.
 * [[Keyboard Shortcuts]] document the key commands that aren't listed in the "Customize Keys" preferences.
 * [[Plugin Guide]] is a guide to installing plugins.
+* [[Hi-Res Replacements]] is a guide to finding hi-res textures and sprites
 * [[File Locations]] where Aleph One stores saved games, screenshots, and preferences.
 * [[Linux Install Instructions]] explain the required dependencies and compilation.
 * [[Developer Notes]] provide information for Aleph One developers or maintainers.
