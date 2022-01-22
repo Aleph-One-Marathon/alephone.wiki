@@ -22,9 +22,9 @@ First, enable the [RPM Fusion Repository](http://rpmfusion.org/Configuration).
 
 Then, install the following packages.
 
-    sudo dnf install boost-devel curl-devel expat-devel ffmpeg-devel gcc-c++ \
+    sudo dnf install boost-devel curl-devel ffmpeg-devel gcc-c++ \
       libpng-devel SDL2-devel SDL2_ttf-devel SDL2_image-devel SDL2_net-devel \
-      SDL2_mixer-devel speex-devel speexdsp-devel zziplib-devel
+      speex-devel speexdsp-devel zziplib-devel
 
 As an alternative to using FFmpeg (which requires the RPM Fusion Repository), you can install alternative libraries:
 
