@@ -12,53 +12,11 @@ You need all dependency frameworks installed in `/Library/Frameworks` before you
 
 ## Compiling on Windows
 
-Windows binaries are built from Linux or OS X, using the [MXE](http://mxe.cc/) cross-compilation toolchain. Native Windows compilation is not tested or supported currently.
+Windows native compilation is now supported since the 1.5rc1 release, with latest Visual Studio (Visual Studio 2022 when writing this). 
 
-To build the required MXE packages, use Aleph One's fork of MXE:
+The Visual Studio solution is located at `Sources_Files/AlephOne.sln`. We use the package manager Vcpkg to deal with the dependencies and you can find the instructions on how to set it up correctly in the readme located at `vcpkg/README.md`. Some dependencies installation scripts may come into conflicts (and thus fail) with the path where you installed Vcpkg but also with the path where you cloned the Aleph One repository if they contain some specific characters (like +) or spaces.
 
-    git clone https://github.com/Aleph-One-Marathon/mxe.git
-    cd mxe
-    make
-
-I use Homebrew under OS X to install the necessary MXE dependencies, and then use the following script to set up the environment and build:
-
-    #!/bin/sh
-
-    MINGW_ROOT=/Users/$USER/Source/mxe
-    MINGW_PREFIX=$MINGW_ROOT/usr
-    MINGW_TARGET=i686-pc-mingw32
-    MINGW_PATH="$MINGW_PREFIX/$MINGW_TARGET/bin:$MINGW_PREFIX/bin"
-    STD_PATH="/usr/local/bin:/usr/bin:/bin:/usr/X11/bin"
-
-    PATH="$MINGW_PATH:$STD_PATH" \
-      SDL_CONFIG="$MINGW_PREFIX/$MINGW_TARGET/bin/sdl-config" \
-      ACLOCAL_FLAGS="-I$MINGW_PREFIX/$MINGW_TARGET/share/aclocal" \
-      LDFLAGS=-Wl,-S LIBS="-lfreetype -ltiff -ljpeg -lpng -lz -lstdc++ -lws2_32 -lbz2 -liphlpapi" \
-      ./autogen.sh \
-      --prefix=$MINGW_PREFIX --target=$MINGW_TARGET --host=$MINGW_TARGET \
-      --without-mad --without-sndfile --without-vorbis --without-smpeg --without-alsa
-    PATH="$MINGW_PATH:$STD_PATH" make
-    PATH="$MINGW_PATH:$STD_PATH" make dist windist datadist
-
-You should see the following summary from `configure`:
-
-    .    Enabled: OpenGL rendering
-    .    Enabled: built-in Lua scripting
-    .    Enabled: system libexpat
-    .    Enabled: SDL2_image support
-    .    Enabled: FFmpeg playback and film export
-    .   Disabled: libmad MP3 playback
-    .   Disabled: libsndfile audio decoding
-    .   Disabled: libvorbis Ogg/Vorbis music playback
-    .   Disabled: SMPEG movie playback
-    .    Enabled: Speex net mic playback
-    .   Disabled: ALSA net mic transmission
-    .    Enabled: cURL for HTTP communication
-    .    Enabled: zziplib support
-    .    Enabled: libpng PNG screenshot support
-
-
-The `make windist` command will create the archives used for distribution. For normal testing of new features, `make clean` and `make` are sufficient to rebuild the executables.
+Archives for release are created using the Powershell script `autobuild-windows.ps1` at the repository's root.
 
 ## Release checklist
 
