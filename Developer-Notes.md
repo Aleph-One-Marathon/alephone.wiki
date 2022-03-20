@@ -18,6 +18,10 @@ The Visual Studio solution is located at `VisualStudio/AlephOne.sln`. We use the
 
 Archives for release are created using the Powershell script `VisualStudio/autobuild-windows.ps1`.
 
+## CI status
+
+[![Build Status](https://github.com/Aleph-One-Marathon/alephone/actions/workflows/ci-build.yml/badge.svg)](https://github.com/Aleph-One-Marathon/alephone/actions/workflows/ci-build.yml?query=branch%3Amaster+)
+
 ## Release checklist
 
 1. Update `Source_Files/Misc/alephversion.h`
