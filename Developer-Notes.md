@@ -6,7 +6,7 @@ To build from a Git checkout or snapshot, run `./autogen.sh` instead of `./confi
 
 ## Compiling on OS X
 
-Release binaries are built using the latest Xcode (at this writing, the 1.3b2 release was built with Xcode 10). The Xcode project is located at `PBProjects/AlephOne.xcodeproj`. Disk images are built outside of Xcode, using the script `tools/build_dmg.sh`. Note that you will need a valid Mac developer certification to run that script without modification.
+Release binaries are built using the latest Xcode (at this writing, the 1.3b2 release was built with Xcode 10). The Xcode project is located at `PBProjects/AlephOne.xcodeproj`. Disk images are built outside of Xcode, using the script `tools/build_dmg.sh`.
 
 You need all dependency frameworks installed in `/Library/Frameworks` before you can build. You can [download a copy](https://github.com/Aleph-One-Marathon/mac-frameworks/releases/latest) of the binary frameworks from GitHub.
 
