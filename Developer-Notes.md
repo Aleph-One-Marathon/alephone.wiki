@@ -12,7 +12,7 @@ You need all dependency frameworks installed in `/Library/Frameworks` before you
 
 ## Compiling on Windows
 
-Windows native compilation is now supported since the 1.5rc1 release, with Visual Studio (2019 and further). 
+Windows native compilation is now supported since the 1.5rc1 release, with Visual Studio (2019 or higher). 
 
 The Visual Studio solution is located at `VisualStudio/AlephOne.sln`. We use the package manager Vcpkg to deal with the dependencies and you can find the instructions on how to set it up correctly in the readme located at `vcpkg/README.md`. Some dependencies installation scripts may come into conflicts (and thus fail) with the path where you installed Vcpkg but also with the path where you cloned the Aleph One repository if they contain some specific characters (like +) or spaces. Also be sure to have the English linguistic package installed in your Visual Studio in order to make it work with Vcpkg (you can use any other language but the English one must at least be installed).
 
