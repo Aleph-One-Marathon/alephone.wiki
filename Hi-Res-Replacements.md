@@ -8,6 +8,10 @@ Beginning with the 1.5 release, Aleph One no longer comes bundled with hi-res te
 
 For help installing plugins, refer to the [[Plugin Guide]].
 
+## Wrkncacnter's Upscales
+
+[AI upscales of the original graphics](https://lochnits.com/marathon/upscales/)
+
 ### Other Plugins
 
 For other hi-res plugin options, try searching [Simplici7y](https://simplici7y.com) for these keywords:
