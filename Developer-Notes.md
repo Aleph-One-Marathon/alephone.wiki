@@ -1,27 +1,3 @@
-## Compiling on Linux
-
-See the [[Linux Install Instructions]] page for information on dependencies. Autoconf and automake are the only developer-specific dependencies.
-
-To build from a Git checkout or snapshot, run `./autogen.sh` instead of `./configure`. You can then run the usual `make` and `make install` steps. To create archives for distribution, run `make dist` (for the source tarball) and `make datadist` (for the scenario downloads).
-
-## Compiling on OS X
-
-Release binaries are built using the latest Xcode (at this writing, the 1.3b2 release was built with Xcode 10). The Xcode project is located at `PBProjects/AlephOne.xcodeproj`. Disk images are built outside of Xcode, using the script `tools/build_dmg.sh`.
-
-You need all dependency frameworks installed in `/Library/Frameworks` before you can build. You can [download a copy](https://github.com/Aleph-One-Marathon/mac-frameworks/releases/latest) of the binary frameworks from GitHub.
-
-## Compiling on Windows
-
-Windows native compilation is now supported since the 1.5rc1 release, with Visual Studio (2019 or higher). 
-
-The Visual Studio solution is located at `VisualStudio/AlephOne.sln`. We use the package manager Vcpkg to deal with the dependencies and you can find the instructions on how to set it up correctly in the readme located at `vcpkg/README.md`. Some dependencies installation scripts may come into conflicts (and thus fail) with the path where you installed Vcpkg but also with the path where you cloned the Aleph One repository if they contain some specific characters (like +) or spaces. Also be sure to have the English linguistic package installed in your Visual Studio in order to make it work with Vcpkg (you can use any other language but the English one must at least be installed).
-
-Archives for release are created using the Powershell script `VisualStudio/autobuild-windows.ps1`.
-
-## CI status
-
-[![Build Status](https://github.com/Aleph-One-Marathon/alephone/actions/workflows/ci-build.yml/badge.svg)](https://github.com/Aleph-One-Marathon/alephone/actions/workflows/ci-build.yml?query=branch%3Amaster+)
-
 ## Release checklist
 
 1. Update `Source_Files/Misc/alephversion.h`
