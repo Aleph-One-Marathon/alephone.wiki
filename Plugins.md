@@ -18,7 +18,7 @@ All resources will be loaded from the "My Sample Plugin" directory. You can then
 
 ## Overrides ##
 
-* Enhanced HUD and solo Lua plugins can be overridden by checking the "Use HUD Script" and "Use Solo Script" checkboxes, respectively
+* Solo Lua plugins can be overridden by checking the "Use Solo Script" checkbox
 * Theme plugins will override the current theme setting
 
 ## Order ##
@@ -31,7 +31,7 @@ All resources will be loaded from the "My Sample Plugin" directory. You can then
 
 ## Plugin.xml ##
 
-Plugin.xml recognizes the <plugin> tag and its children, the <mml> and <shapes_patch> tags. There can be multiple <mml> and <shapes_patch> tags.
+Plugin.xml recognizes the &lt;plugin&gt; tag and its children, the &lt;mml&gt; and &lt;shapes_patch&gt; tags. There can be multiple &lt;mml&gt; and &lt;shapes_patch&gt; tags.
 
 * **&lt;plugin&gt;**
     * `name="..."` - the name of this plugin
