@@ -14,7 +14,6 @@ Using Aleph One
 * [[Plugin Guide]] is a guide to installing plugins.
 * [[Hi-Res Replacements]] is a guide to finding hi-res textures and sprites
 * [[File Locations]] where Aleph One stores saved games, screenshots, and preferences.
-* [[Linux Install Instructions]] explain the required dependencies and compilation.
 * [[Developer Notes]] provide information for Aleph One developers or maintainers.
 
 About Marathon
