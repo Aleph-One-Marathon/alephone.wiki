@@ -24,14 +24,12 @@ All resources will be loaded from the "My Sample Plugin" directory. You can then
 ## Order ##
 
 * All MML Plugins are run in alphabetical order, based on their name
-* Only one solo Lua plugin can be run at once; the engine will run the last one in the list that is enabled (only in solo games)
+* Solo Lua plugins can be run with automatic compatibility (see Lua Scripters' Guide) or manual compatibility (all solo Lua plugins run) (only in solo games)
 * Only one HUD Lua plugin can be run at once; the engine will run the last one in the list that is enabled
 * Only one Theme plugin can be active at once; the engine will use the last one in the list that is enabled
 * MML for solo Lua, HUD Lua, and Theme plugins is only run for the active solo Lua, HUD Lua, or Theme plugin
 
 ## Plugin.xml ##
-
-Plugin.xml recognizes the &lt;plugin&gt; tag and its children, the &lt;mml&gt; and &lt;shapes_patch&gt; tags. There can be multiple &lt;mml&gt; and &lt;shapes_patch&gt; tags.
 
 * **&lt;plugin&gt;**
     * `name="..."` - the name of this plugin
@@ -39,10 +37,12 @@ Plugin.xml recognizes the &lt;plugin&gt; tag and its children, the &lt;mml&gt; a
     * `version="..."` - for display purposes only
     * `minimum_version="..."` - the minimum Aleph One date version (e.g. 20091015) required to run this plugin. If the version is not new enough, the plugin will be disabled
     * `hud_lua="..."` - enhanced HUD Lua script file to run
-    * `solo_lua="..."` - solo Lua script file to run
     * `theme_dir="..."` - directory to load theme from
     * **&lt;mml&gt;** - include as many as needed
         * `file="..."` - MML file to load
+    * **&lt;solo_lua&gt;** - include as many as needed; all load in the same Lua state, in order specified
+        * `file="..."` - solo Lua to load
+        * **&lt;write_access&gt;** - include as many as needed. See Lua Scripters' Guide. Example: &lt;write_access&gt;ephemera&lt;/write_access&gt; 
     * **&lt;shapes_patch&gt;** - include as many as needed
         * `file="..."` - shapes patch to load
         * `requires_opengl="true"` - shapes patches that require OpenGL will not be loaded when the software renderer is active
@@ -50,3 +50,5 @@ Plugin.xml recognizes the &lt;plugin&gt; tag and its children, the &lt;mml&gt; a
         * `name="..."`
         * `id="..."`
         * `version="..."`
+    * **&lt;sounds_patch&gt;** - include as many as needed
+        * `file="..."` - sounds patch to load
